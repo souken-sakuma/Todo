@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="layout/base :: head"></head>
+
+<body>
+
+<div th:replace="layout/base :: header"></div>
+
+<div class="page-box">
+
+    <h2 class="mb-3">タスク新規作成</h2>
+
+	<form th:action="${task.id} == null ? @{/tasks} : @{/tasks/update}"
+	      th:object="${task}" method="post">
+
+
+        <div class="mb-3">
+            <label class="form-label">タイトル</label>
+            <input type="text" th:field="*{title}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">ステータス</label>
+            <select th:field="*{status}" class="form-select">
+                <option value="0">未完了</option>
+                <option value="1">完了</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-save text-white">保存</button>
+    </form>
+
+</div>
+
+<div th:replace="layout/base :: footer"></div>
+
+</body>
+</html>

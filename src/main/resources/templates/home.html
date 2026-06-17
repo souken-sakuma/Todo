@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="layout/base :: head"></head>
+
+<body>
+
+<div th:replace="layout/base :: header"></div>
+
+<div class="page-box text-center">
+    <h2>ホーム画面</h2>
+    <p>Todoアプリへようこそ。</p>
+	<a class="btn btn-primary" th:href="@{/tasks/create}">新規作成</a>
+	<a class="btn btn-primary" th:href="@{/tasks}">タスク一覧</a>
+	<a class="btn btn-primary" th:href="@{/tasks/completed}">完了済み</a>
+
+</div>
+
+<div th:replace="layout/base :: footer"></div>
+
+
+</body>
+</html>

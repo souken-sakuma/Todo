@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="layout/base :: head"></head>
+
+<body>
+
+<div th:replace="layout/base :: header"></div>
+
+<div class="page-box">
+
+    <h2 class="mb-4">タスク一覧</h2>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>タイトル</th>
+                <th>ステータス</th>
+            </tr>
+        </thead>
+		<tbody>
+		    <tr th:each="task : ${tasks}">
+		        <td th:text="${task.id}"></td>
+		        <td th:text="${task.title}"></td>
+		        <td th:text="${task.status == 0 ? '未完了' : '完了'}"></td>
+				
+				<td>
+				    <a class="btn btn-sm btn-secondary"
+				       th:href="@{'/tasks/toggle/' + ${task.id}}">
+				       切り替え
+				    </a>
+				</td>
+
+
+		        <td>
+		            <a class="btn btn-sm btn-warning"
+		               th:href="@{'/tasks/edit/' + ${task.id}}">
+		               編集
+		            </a>
+		        </td>
+
+		        <td>
+		            <a class="btn btn-sm btn-danger"
+		               th:href="@{'/tasks/delete/' + ${task.id}}"
+		               onclick="return confirm('本当に削除しますか？');">
+		               削除
+		            </a>
+		        </td>
+		    </tr>
+		</tbody>
+
+    </table>
+
+    <a class="btn btn-primary" th:href="@{/tasks/create}">新規作成</a>
+</div>
+
+<div th:replace="layout/base :: footer"></div>
+
+</body>
+</html>
